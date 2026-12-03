@@ -1,0 +1,191 @@
+:root {
+    --fundo: #0b0e17;
+    --card: #161b29;
+    --borda: #293044;
+    --primaria: #8b5cf6;
+    --texto: #f1f5f9;
+    --secundaria: #94a3b8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--fundo);
+    color: var(--texto);
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    padding: 40px 6%;
+}
+
+/* Cabeçalho */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-bottom: 25px;
+    margin-bottom: 35px;
+    border-bottom: 1px solid var(--borda);
+}
+
+header h1 {
+    font-size: 28px;
+    color: var(--primaria);
+}
+
+header a {
+    color: var(--texto);
+    text-decoration: none;
+    border: 1px solid var(--borda);
+    padding: 12px 24px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+header a:hover {
+    background-color: var(--card);
+    border-color: var(--primaria);
+}
+
+/* Área principal */
+
+main > h2 {
+    font-size: 24px;
+    margin-bottom: 25px;
+}
+
+/* Mensagem quando não existem aparelhos */
+
+main > p {
+    background-color: var(--card);
+    border: 1px dashed var(--borda);
+    border-radius: 12px;
+    color: var(--secundaria);
+    text-align: center;
+    padding: 40px;
+}
+
+/* Grade de atendimentos */
+
+.atendimentos {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fill, minmax(min(100%, 340px), 1fr)
+    );
+    gap: 25px;
+    align-items: start;
+}
+
+/* Cards */
+
+.atendimento-card {
+    background-color: var(--card);
+    border: 1px solid var(--borda);
+    border-top: 4px solid var(--primaria);
+    border-radius: 14px;
+    padding: 28px;
+    transition: 0.25s;
+}
+
+.atendimento-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px #00000035;
+    border-color: var(--primaria);
+}
+
+.atendimento-card h2 {
+    color: #a78bfa;
+    font-size: 25px;
+    margin-bottom: 18px;
+    overflow-wrap: anywhere;
+}
+
+.atendimento-card h3 {
+    color: var(--texto);
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.atendimento-card p {
+    color: var(--secundaria);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+.atendimento-card p span {
+    color: var(--texto);
+    font-weight: 500;
+}
+
+.atendimento-card hr {
+    border: none;
+    border-top: 1px solid var(--borda);
+    margin: 22px 0;
+}
+
+/* Status da manutenção */
+
+.atendimento-card .status {
+    display: inline-block;
+    padding: 6px 12px;
+    margin: 5px 0;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 6px;
+}
+
+/* Pendente */
+
+.atendimento-card .status.PENDENTE {
+    background-color: #94a3b820;
+    color: #94a3b8;
+    border: 1px solid #94a3b840;
+}
+
+/* Em andamento */
+
+.atendimento-card .status.EM_ANDAMENTO {
+    background-color: #f59e0b20;
+    color: #f59e0b;
+    border: 1px solid #f59e0b40;
+}
+
+/* Concluído */
+
+.atendimento-card .status.CONCLUIDO {
+    background-color: #22c55e20;
+    color: #22c55e;
+    border: 1px solid #22c55e40;
+}
+
+/* Responsividade */
+
+@media (max-width: 600px) {
+    body {
+        padding: 20px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    main > h2 {
+        font-size: 20px;
+    }
+
+    .atendimentos {
+        grid-template-columns: 1fr;
+    }
+
+    .atendimento-card {
+        padding: 22px;
+    }
+}

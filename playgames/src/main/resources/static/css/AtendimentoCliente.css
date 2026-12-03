@@ -1,0 +1,179 @@
+:root {
+    --fundo: #0b0e17;
+    --card: #161b29;
+    --borda: #293044;
+    --primaria: #8b5cf6;
+    --texto: #f1f5f9;
+    --secundaria: #94a3b8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--fundo);
+    color: var(--texto);
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    padding: 40px 6%;
+}
+
+/* Cabeçalho */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-bottom: 25px;
+    margin-bottom: 40px;
+    border-bottom: 1px solid var(--borda);
+}
+
+header h1 {
+    color: var(--primaria);
+    font-size: 28px;
+}
+
+header a {
+    color: var(--texto);
+    text-decoration: none;
+    border: 1px solid var(--borda);
+    padding: 12px 24px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+header a:hover {
+    background-color: var(--card);
+    border-color: var(--primaria);
+}
+
+/* Área principal */
+
+main {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+/* Formulário */
+
+form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px 20px;
+    background-color: var(--card);
+    border: 1px solid var(--borda);
+    border-top: 4px solid var(--primaria);
+    padding: 35px;
+    border-radius: 14px;
+}
+
+form h2 {
+    grid-column: 1 / -1;
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+form label {
+    grid-column: 1 / -1;
+    color: var(--secundaria);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+input,
+select,
+textarea {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 14px;
+    background-color: var(--fundo);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    color: var(--texto);
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+    color-scheme: dark;
+    transition: 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primaria);
+    box-shadow: 0 0 0 3px #8b5cf620;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--secundaria);
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+select {
+    cursor: pointer;
+}
+
+hr {
+    grid-column: 1 / -1;
+    border: none;
+    border-top: 1px solid var(--borda);
+    margin: 15px 0;
+}
+
+/* Botão de cadastro */
+
+button {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 15px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 8px;
+    background-color: #7c3aed;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background-color: #6d28d9;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Responsividade */
+
+@media (max-width: 600px) {
+    body {
+        padding: 20px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    form {
+        grid-template-columns: 1fr;
+        padding: 22px;
+    }
+
+    form h2 {
+        font-size: 18px;
+    }
+}

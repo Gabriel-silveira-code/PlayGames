@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="_csrf" th:content="${_csrf.token}">
+    <meta name="_csrf_header" th:content="${_csrf.headerName}">
+
+    <title>PlayGames - Cadastro de Aparelho</title>
+
+    <link rel="stylesheet" th:href="@{./css/Aparelho.css}">
+</head>
+
+<body>
+
+    <header>
+        <h1>PlayGames</h1>
+        <h2>Cadastro de aparelho</h2>
+    </header>
+
+    <main>
+
+        <form th:action="@{/cliente/atendimento}" method="post">
+
+            <label for="nome">Nome do aparelho:</label>
+            <input type="text" id="aparelho.nome" required>
+
+            <label for="marca">Marca:</label>
+            <input type="text" id="aparelho.marca" required>
+
+            <label for="modelo">Modelo:</label>
+            <input type="text" id="aparelho.modelo" required>
+
+            <label for="lancamento">Data de lançamento:</label>
+            <input type="date" id="aparelho.lancamento" required>
+
+            <label for="tipoAparelho">Tipo do aparelho:</label>
+
+            <select name="aparelho.tipoAparelho" required>
+                <option th:each="tipo : ${tipoOptions}"
+                    th:value="${tipo}"
+                    th:text="${tipo}">
+                </option>
+            </select>
+
+            <input type="date" name="atendimento.recebimento" required>
+
+            <textarea name="atendimento.estado" required></textarea>
+
+            <input type="text" name="atendimento.servico" required>
+
+            <button type="submit">
+                Solicitar atendimento
+            </button>
+
+</body>
+
+</html>

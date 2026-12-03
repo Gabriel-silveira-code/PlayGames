@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>PlayGames - Cliente</title>
+
+    <link rel="stylesheet" th:href="@{/css/ClienteHome.css}">
+
+</head>
+
+<body>
+
+    <header>
+        <h1>PlayGames</h1>
+    </header>
+
+    <main>
+
+        <h2>Bem-vindo ao PlayGames!</h2>
+
+        <p>
+            Gerencie seus aparelhos e acompanhe suas manutenções.
+        </p>
+
+        <p th:if="${mensagem}"
+           th:text="${mensagem}"
+           role="status">
+        </p>
+
+        <nav>
+
+            <a th:href="@{/cliente/atendimento}">
+                Cadastrar aparelho
+            </a>
+
+            <a th:href="@{/cliente/meus-atendimentos}">
+                Meus atendimentos
+            </a>
+
+        </nav>
+
+        <form th:action="@{/logout}" method="post">
+
+            <button type="submit">
+                Sair
+            </button>
+
+        </form>
+
+    </main>
+
+</body>
+
+</html>

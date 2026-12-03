@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PlayGames - Funcionário</title>
+
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+</head>
+<body>
+
+    <header>
+        <h1>PlayGames</h1>
+
+        <nav>
+            <a th:href="@{/funcionario/home}">Início</a>
+
+            <form th:action="@{/logout}" method="post">
+                <button class="sair" type="submit">Sair</button>
+            </form>
+        </nav>
+    </header>
+
+    <main>
+
+        <h1>Painel do funcionário</h1>
+
+        <p>Gerencie os atendimentos e as ordens de serviço.</p>
+
+        <section class="container">
+
+            <article class="card">
+
+                <h2>Atendimentos</h2>
+
+                <p>
+                    Visualize os clientes, aparelhos cadastrados
+                    e serviços solicitados.
+                </p>
+
+                <a class="botao"
+                   th:href="@{/funcionario/atendimento}">
+
+                    Visualizar atendimentos
+
+                </a>
+
+            </article>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

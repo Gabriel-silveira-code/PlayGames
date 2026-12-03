@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>PlayGames - Meus atendimentos</title>
+
+    <link rel="stylesheet" th:href="@{/css/MeusAtendimentos.css}">
+</head>
+
+<body>
+
+    <header>
+
+        <h1>Meus atendimentos</h1>
+
+        <a th:href="@{/cliente/home}">Voltar</a>
+
+    </header>
+
+    <main>
+
+        <h2>Meus aparelhos cadastrados</h2>
+
+        <p th:if="${#lists.isEmpty(atendimentos)}">
+            Nenhum aparelho cadastrado.
+        </p>
+
+        <div class="atendimentos">
+
+            <section class="atendimento-card"
+                     th:each="atendimento : ${atendimentos}">
+
+                <h2 th:text="${atendimento.aparelho.nome}">
+                </h2>
+
+                <hr>
+
+                <h3>Informações do aparelho</h3>
+
+                <p>
+                    Marca:
+                    <span th:text="${atendimento.aparelho.marca}">
+                    </span>
+                </p>
+
+                <p>
+                    Modelo:
+                    <span th:text="${atendimento.aparelho.modelo}">
+                    </span>
+                </p>
+
+                <p>
+                    Tipo:
+                    <span th:text="${atendimento.aparelho.tipo}">
+                    </span>
+                </p>
+
+                <hr>
+
+                <h3>Informações do atendimento</h3>
+
+                <p>
+                    Recebimento:
+                    <span th:text="${atendimento.recebimento}">
+                    </span>
+                </p>
+
+                <p>
+                    Estado do aparelho:
+                    <span th:text="${atendimento.estado}">
+                    </span>
+                </p>
+
+                <p>
+                    Serviço solicitado:
+                    <span th:text="${atendimento.servico}">
+                    </span>
+                </p>
+
+                <hr>
+
+                <div th:if="${atendimento.ordemServico != null}">
+
+                    <h3>Ordem de serviço</h3>
+
+                    <p>
+                        Status da manutenção:
+
+                        <span class="status"
+                              th:classappend="${atendimento.ordemServico.status}"
+                              th:text="${atendimento.ordemServico.status}">
+                        </span>
+
+                    </p>
+
+                    <p>
+                        Diagnóstico:
+
+                        <span th:text="${atendimento.ordemServico.diagnostico
+                            ?: 'Ainda não informado'}">
+                        </span>
+
+                    </p>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

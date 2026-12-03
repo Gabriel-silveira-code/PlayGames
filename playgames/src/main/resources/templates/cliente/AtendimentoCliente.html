@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>PlayGames - Cadastrar aparelho</title>
+
+    <link rel="stylesheet" th:href="@{/css/AtendimentoCliente.css}">
+</head>
+
+<body>
+
+    <header>
+
+        <h1>Cadastrar aparelho</h1>
+
+        <a th:href="@{/cliente/home}">Voltar</a>
+
+    </header>
+
+    <main>
+
+        <form th:action="@{/cliente/atendimento}"
+              method="post">
+
+            <h2>Informações do aparelho</h2>
+
+            <label>Nome do aparelho</label>
+            <input type="text"
+                   name="aparelho.nome"
+                   required>
+
+            <label>Marca</label>
+            <input type="text"
+                   name="aparelho.marca"
+                   required>
+
+            <label>Modelo</label>
+            <input type="text"
+                   name="aparelho.modelo"
+                   required>
+
+            <label>Data de lançamento</label>
+            <input type="date"
+                   name="aparelho.lancamento"
+                   required>
+
+            <label>Tipo de aparelho</label>
+
+            <select name="aparelho.tipoAparelho" required>
+
+                <option value="">Selecione</option>
+
+                <option th:each="tipo : ${tipoOptions}"
+                        th:value="${tipo.name()}"
+                        th:text="${tipo}">
+                </option>
+
+            </select>
+
+            <hr>
+
+            <h2>Informações do atendimento</h2>
+
+            <label>Data de recebimento</label>
+            <input type="date"
+                   name="atendimento.recebimento"
+                   required>
+
+            <label>Estado do aparelho</label>
+            <textarea name="atendimento.estado"
+                      required></textarea>
+
+            <label>Serviço solicitado</label>
+            <textarea name="atendimento.servico"
+                      required></textarea>
+
+            <button type="submit">
+                Cadastrar aparelho
+            </button>
+
+        </form>
+
+    </main>
+
+</body>
+
+</html>
